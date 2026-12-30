@@ -12,9 +12,12 @@ Tell your agent which skills a project requires. Manage Skills checks and loads 
 Before starting work, use manage-skills to load and follow
 the skills below. If unable, stop and tell me why.
 
-- DietrichGebert/ponytail
-- zenflow/orchestrate-progress
+- `DietrichGebert/ponytail`
+- `zenflow/orchestrate-progress`
+- `zenflow/launch-android-xr` for Google Play release work
 ```
+
+Add a condition when only some tasks need a skill. Here, a missing `launch-android-xr` blocks Google Play release planning but still allows routine code reviews.
 
 The project copy wins even if it's older, so everyone uses the same revision. If the project doesn't maintain a copy, the agent uses your personal installation.
 
@@ -24,7 +27,9 @@ Ordinary checks use installed files and records. They don't change installations
 
 ### Specify a source or minimum version
 
-Use a skill name alone when any unambiguous installation of that name will do. Use `owner/repo` to require a particular source. When the names differ, specify the skill and its source together, for example `design-review from owner/tools`.
+Use `owner/repo` to require the skill named `repo` from that repository. If the names differ, specify both, for example `design-review from owner/tools`.
+
+A skill name alone, such as `ponytail`, accepts any unambiguous match in the selected scope, even from a different source.
 
 If a feature needs a minimum version, specify it in the list.
 
@@ -46,7 +51,7 @@ Ask your agent directly.
 
 > Which skills does this project use? Are any outdated?
 
-An audit leaves installations alone. For updates, say which copy to change. Mention any branch or pin you want to change.
+Audits are read-only. Specify which copy to update and any pin or branch to change. Personal upgrades can overwrite local edits. Project updates stop on local edits.
 
 ## Install
 
@@ -92,7 +97,7 @@ In a fresh session, check which copy your agent found.
 
 To test [project requirements](#require-skills-in-a-project), start another session at the project root. In ChatGPT, share the project files and identify the root.
 
-> Which project instructions, skills and linked files did you load for this project? Stay offline and change nothing.
+> Which project instructions, skills and linked files did you load? How did you verify each required source? Stay offline and change nothing.
 
 For the `AGENTS.md` example, check for `AGENTS.md`, Manage Skills, Ponytail, Orchestrate Progress and its `references/github.md` from the intended copies. If the host didn't select Manage Skills, invoke it explicitly and compare the results.
 
