@@ -54,9 +54,11 @@ An audit leaves your installations alone. An update applies to the installation 
 
 ## Install
 
-Choose where you want Manage Skills available. The commands below use Git, Node.js and the [Skills CLI](https://github.com/vercel-labs/skills).
+Choose where you want Manage Skills available. The commands below use Git, Node.js and the [Skills CLI](https://github.com/vercel-labs/skills). Review the source first. The install commands skip confirmation.
 
-The `stable` branch follows the latest [release](https://github.com/zenflow/manage-skills/releases/latest). To pin a release, use its tag. Before the first release, use `zenflow/manage-skills#main` to try the development version.
+The `stable` branch follows the latest [release](https://github.com/zenflow/manage-skills/releases/latest). To pin a release, use its tag.
+
+Before the first release, try `zenflow/manage-skills#main` in a disposable environment. Install from `#stable` after release so future updates follow published versions.
 
 ### Personally, for Codex and GitHub Copilot in VS Code
 
