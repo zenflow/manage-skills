@@ -46,7 +46,7 @@ Ask your agent directly.
 
 > Which skills does this project use? Are any outdated?
 
-Audits are read-only. Specify which copy to update and any pin or branch to change. Personal updates overwrite local edits to skill files. Project updates stop on local edits.
+Audits are read-only. Specify which copy to update and any pin or branch to change. Personal upgrades can overwrite local edits. Project updates stop on local edits.
 
 ## Install
 
