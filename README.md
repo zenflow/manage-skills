@@ -1,12 +1,10 @@
 # Manage Skills
 
-An [agent skill](https://agentskills.io/) for installing, updating and using other agent skills.
-
-Install your favourite skills once for personal use. Check a skill into a project when everyone needs the same revision.
+Tell your agent which skills a project requires. Manage Skills checks and loads them before work begins. It can also install and update skills on request.
 
 ## Require skills in a project
 
-[Install Manage Skills](#install), then add a short list to the project's `AGENTS.md`.
+[Install Manage Skills](#install) and the skills you need, then list the requirements in your project's `AGENTS.md`. Only require a skill if work should stop without it.
 
 ```markdown
 ## Required skills
@@ -18,9 +16,9 @@ the skills below. If unable, stop and tell me why.
 - zenflow/orchestrate-progress
 ```
 
-The agent uses the project's copy first. If the project doesn't maintain a copy, the agent uses your personal installation.
+The project copy wins even if it's older, so everyone uses the same revision. If the project doesn't maintain a copy, the agent uses your personal installation.
 
-Suppose the project copy of Orchestrate Progress is missing its linked GitHub instructions. Even if your personal copy is complete, the agent should stop and tell you which file needs restoring. When everything checks out, it gets on with the task.
+If the project's copy of Orchestrate Progress is missing its linked GitHub instructions, the agent should stop and name the missing file. Using your personal copy would hide the broken checkout.
 
 Ordinary checks use installed files and records. They don't change installations or check upstream for updates.
 
@@ -28,75 +26,75 @@ Ordinary checks use installed files and records. They don't change installations
 
 Use a skill name alone when any unambiguous installation of that name will do. Use `owner/repo` to require a particular source. When the names differ, specify the skill and its source together, for example `design-review from owner/tools`.
 
-If your project depends on behaviour introduced in a particular release, you can require a minimum version.
+If a feature needs a minimum version, specify it in the list.
 
 ```markdown
 - zenflow/orchestrate-progress >=0.1.1
 ```
 
-Some hosts expose only the skill name and contents. If the agent can't establish a required source or version from the selected installation, it must tell you and stop.
+Some hosts expose only the skill name and contents. A branch alone cannot prove a version. If the agent can't verify a required source or version, it must tell you and stop.
 
 ## Manage your installations
 
+Install a personal copy once per environment. One update serves all projects using that copy. Commit a project copy when everyone needs the same revision.
+
 Ask your agent directly.
 
-> Install the skills required by this project for my personal use.
+> Install `zenflow/orchestrate-progress`.
 
-> Update all my personal Zenflow skills to their latest releases.
+> Update my personal copy of Manage Skills.
 
 > Which skills does this project use? Are any outdated?
 
-> Install Orchestrate Progress in this project so everyone gets the same version.
-
-> Why is this project using an older version of Ponytail?
-
-An audit leaves your installations alone. An update applies to the installation you chose. Updating a personal skill leaves project copies untouched.
+An audit leaves installations alone. For updates, say which copy to change. Mention any branch or pin you want to change.
 
 ## Install
 
-Choose where you want Manage Skills available. The commands below use Git, Node.js and the [Skills CLI](https://github.com/vercel-labs/skills). Review the source first. Use `add --yes` only for a fresh install.
+Manage Skills follows the [Agent Skills standard](https://agentskills.io/specification). Choose one option for a first install. Already installed? [Ask your agent to update it](#manage-your-installations).
 
-Updates and reinstalls can overwrite local edits without warning. If you're unsure, compare the installed files with their recorded revision and save any changes before proceeding.
+### ChatGPT
 
-The `stable` branch follows the latest [release](https://github.com/zenflow/manage-skills/releases/latest). To pin a release, use its tag.
+In a chat with Skills and GitHub access, paste this request.
 
-Before the first release, try `zenflow/manage-skills#main` in a disposable environment. Install from `#stable` after release so future updates follow published versions.
-
-### Personally, for Codex and GitHub Copilot in VS Code
-
-```sh
-npx skills add "zenflow/manage-skills#stable" --global --agent codex github-copilot --yes
+```text
+Install zenflow/manage-skills as a personal ChatGPT skill from its latest
+stable GitHub release. Review the files and licence first. Never run
+downloaded code or replace an existing copy. Verify the complete package
+was saved. Where supported, record the source, revision and my choice to
+follow releases.
 ```
 
-Run this only if your personal copy is unmodified.
+To install it yourself, review the skill ZIP from the [latest release](https://github.com/zenflow/manage-skills/releases/latest) and [upload it in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) where available.
+
+### Codex and GitHub Copilot in VS Code
+
+Both [Skills CLI](https://github.com/vercel-labs/skills) commands need Git, Node.js and npm. They follow releases via `#stable`. Review the source before installing. You can decline the optional `find-skills` offer.
+
+**For yourself**
 
 ```sh
-npx skills update manage-skills --global
+npx skills add "zenflow/manage-skills#stable" --global --agent codex github-copilot
 ```
 
-### In ChatGPT
-
-Use the [install and update prompt](https://github.com/zenflow/skills/blob/main/docs/chatgpt.md) with `zenflow/manage-skills` as the only repository.
-
-Give ChatGPT access to your project's files and ask it to follow the project's `AGENTS.md`.
-
-### In a project
-
-Run the install command from the project root.
+**For a project**, run this from its root.
 
 ```sh
-npx skills add "zenflow/manage-skills#stable" --project --agent codex github-copilot --copy --yes
+npx skills add "zenflow/manage-skills#stable" --project --agent codex github-copilot --copy
 ```
 
-Commit `.agents/skills/manage-skills/` and `skills-lock.json` together. See the [project guide](https://github.com/zenflow/skills/blob/main/docs/project.md#update-skills) for updates and rollback.
+Commit the entire `.agents/skills/manage-skills/` folder and `skills-lock.json` together. Revert that commit to roll back.
 
 ## Try it
 
-Start a fresh session with access to the project.
+In a fresh session, check which copy your agent found.
 
-> Which copy of each required skill will you use here, and which files did you read? Leave everything unchanged.
+> Which copy of Manage Skills are you using? Show me the files you read. Change nothing.
 
-Check the answer against the installed files. If the host didn't select Manage Skills, invoke it explicitly and compare the results.
+To test [project requirements](#require-skills-in-a-project), start another session at the project root. In ChatGPT, share the project files and identify the root.
+
+> Which project instructions, skills and linked files did you load for this project? Stay offline and change nothing.
+
+For the `AGENTS.md` example, check for `AGENTS.md`, Manage Skills, Ponytail, Orchestrate Progress and its `references/github.md` from the intended copies. If the host didn't select Manage Skills, invoke it explicitly and compare the results.
 
 ## Limitations
 

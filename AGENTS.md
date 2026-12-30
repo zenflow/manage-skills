@@ -41,8 +41,8 @@ Define expected outcomes before each trial. Include a nearby case that should pr
 
 - Updating a personal installation leaves project copies untouched.
 - A project update preserves unrelated skills and changes only a supporting document and the lockfile.
-- Repeating an update makes no unnecessary changes. A pinned revision stays pinned.
-- Local modifications or conflicting sources prevent replacement.
+- Repeating an update makes no unnecessary changes. A pinned revision stays pinned. Compare two ChatGPT installs at the same tag. Only the one following releases should advance. If the choice is unknown, ask first.
+- Local modifications or conflicting sources prevent replacement. Include a clean shared folder alongside an edited agent-specific copy.
 - A failed update can be recovered without losing existing work.
 - An audit leaves installations unchanged.
 
