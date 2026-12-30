@@ -4,7 +4,7 @@ Tell your agent which skills a project requires. Manage Skills checks and loads 
 
 ## Require skills in a project
 
-[Install Manage Skills](#install) and the skills you need, then list the requirements in your project's `AGENTS.md`. Only require a skill if work should stop without it.
+[Install Manage Skills](#install) and the skills you need, then list them by name in your project's `AGENTS.md`. Only require a skill if work should stop without it.
 
 ```markdown
 ## Required skills
@@ -12,9 +12,12 @@ Tell your agent which skills a project requires. Manage Skills checks and loads 
 Before starting work, use manage-skills to load and follow
 the skills below. If unable, stop and tell me why.
 
-- DietrichGebert/ponytail
-- zenflow/orchestrate-progress
+- `ponytail`
+- `orchestrate-progress`
+- `launch-android-xr` for Google Play release work
 ```
+
+Add a condition when only some tasks need a skill. Here, a missing `launch-android-xr` blocks Google Play release planning but still allows routine code reviews.
 
 The project copy wins even if it's older, so everyone uses the same revision. If the project doesn't maintain a copy, the agent uses your personal installation.
 
