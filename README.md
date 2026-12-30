@@ -54,7 +54,9 @@ An audit leaves your installations alone. An update applies to the installation 
 
 ## Install
 
-Choose where you want Manage Skills available. The commands below use Git, Node.js and the [Skills CLI](https://github.com/vercel-labs/skills). Review the source first. The install commands skip confirmation.
+Choose where you want Manage Skills available. The commands below use Git, Node.js and the [Skills CLI](https://github.com/vercel-labs/skills). Review the source first. Use `add --yes` only for a fresh install.
+
+Updates and reinstalls can overwrite local edits without warning. If you're unsure, compare the installed files with their recorded revision and save any changes before proceeding.
 
 The `stable` branch follows the latest [release](https://github.com/zenflow/manage-skills/releases/latest). To pin a release, use its tag.
 
@@ -66,7 +68,7 @@ Before the first release, try `zenflow/manage-skills#main` in a disposable envir
 npx skills add "zenflow/manage-skills#stable" --global --agent codex github-copilot --yes
 ```
 
-To update just your personal copy, run the following command.
+Run this only if your personal copy is unmodified.
 
 ```sh
 npx skills update manage-skills --global
