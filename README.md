@@ -46,7 +46,7 @@ Ask your agent directly.
 
 > Which skills does this project use? Are any outdated?
 
-An audit leaves installations alone. For updates, say which copy to change. Mention any branch or pin you want to change.
+Audits are read-only. Specify which copy to update and any pin or branch to change. Personal updates overwrite local edits to skill files. Project updates stop on local edits.
 
 ## Install
 
