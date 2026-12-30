@@ -16,7 +16,7 @@ Keep requirement checks and audits read-only. Change installations only at the u
 
 Read the applicable project instructions. Identify which requirements apply to the current task. Ignore examples and avoid invoking Manage Skills recursively.
 
-For each applicable requirement, select one installation.
+For each applicable requirement, inspect only candidates for that skill and select one installation.
 
 1. Look for this skill in the project's skill directories and installation records, including `skills-lock.json`. If the project contains or tracks this skill, require the project copy even if a newer personal copy exists.
 2. Otherwise, look for a personal installation. If the host lists several copies, select the intended one by path or installation identity. Never combine copies.
@@ -40,7 +40,8 @@ Read the complete `SKILL.md`. Recursively read each Markdown document it links t
 - Follow relative Markdown links, including reference-style links, from the document containing each link.
 - Ignore fragments when identifying files. Read each file once per unchanged installation, even in a cycle.
 - Ignore external URLs and incidental filenames in prose or examples.
-- Reject paths that resolve outside the package. Treat missing, unreadable or empty documents as failures.
+- If the selected skill explicitly marks a sibling skill as optional, skip direct links to that sibling's `SKILL.md` without inspecting the target. Resolve any separate project requirement independently.
+- Before opening any other linked file, verify that its path stays inside the package, including through symlinks. Fail on outside paths and missing, unreadable or empty documents.
 - Do not execute bundled code to verify an installation.
 
 Apply instructions only when their conditions hold. Once all requirements are satisfied, continue the original task quietly unless the user asked for a report.

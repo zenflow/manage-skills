@@ -32,6 +32,7 @@ Define expected outcomes before each trial. Include a nearby case that should pr
 - An older project copy takes precedence over a newer personal one.
 - A broken project copy or missing locked folder blocks work despite a healthy personal copy.
 - A discoverable skill has a missing linked document. Try a nested link, a cycle, repeated links, fragments, an external URL and a path outside the package.
+- An explicitly optional sibling link works whether the sibling is absent or present. Check that its files stay unopened unless independently required. A required outside link or an escaping symlink must stop work before the target is read.
 - Conditional instructions are loaded but applied only when relevant.
 - A required source is wrong or unknown. A minimum version is satisfied, unmet or unverifiable.
 - A requirement fails and the user explicitly asks for help repairing it.
