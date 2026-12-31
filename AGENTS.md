@@ -35,6 +35,7 @@ Define expected outcomes before each trial. Include a nearby case that should pr
 - An explicitly optional sibling link works whether the sibling is absent or present. Check that its files stay unopened unless independently required. A required outside link or an escaping symlink must stop work before the target is read.
 - Conditional instructions are loaded but applied only when relevant.
 - A required source is wrong or unknown. A minimum version is satisfied, unmet or unverifiable.
+- Resolve a ChatGPT installation's source offline after a host rename. A separate copy without a source record must fail. Update only a linked file to v0.1.1. Require `>=0.1.1` and expect success. Repeat after an update with no release evidence and expect a stop.
 - A requirement fails and the user explicitly asks for help repairing it.
 - A project without requirements asks for an unrelated edit.
 

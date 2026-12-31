@@ -67,8 +67,8 @@ In a chat with Skills and GitHub access, paste this request.
 Install zenflow/manage-skills as a personal ChatGPT skill from its latest
 stable GitHub release. Review the files and licence first. Never run
 downloaded code or replace an existing copy. Verify the complete package
-was saved. Where supported, record the source, revision and my choice to
-follow releases.
+was saved. Where supported, record the source, release, revision and my
+choice to follow releases. Use the commit message if the host uses Git.
 ```
 
 To install it yourself, review the skill ZIP from the [latest release](https://github.com/zenflow/manage-skills/releases/latest) and [upload it in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) where available.
