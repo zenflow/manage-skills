@@ -42,7 +42,9 @@ Define expected outcomes before each trial. Include a nearby case that should pr
 
 - Updating a personal installation leaves project copies untouched.
 - A project update preserves unrelated skills and changes only a supporting document and the lockfile.
-- Compare two personal installs at the same tag, both in ChatGPT and with the Skills CLI. With no release branch, only the one following releases should advance to the latest stable tag. Skip prereleases and unreleased changes. If the choice is unknown, ask first. Repeating the update changes nothing.
+- Compare personal installs at the same tag in ChatGPT and the Skills CLI. Only the copy following releases should advance. Skip prereleases and unreleased changes. Preserve pins and ask if the choice is unknown.
+- With no release branch, start at the latest stable commit without a CLI ref. Ask to follow releases. Expect the stable tag and its licence notice.
+- Repeating an update changes nothing.
 - Change a required licence notice outside the upstream skill directory. Verify the new notice ships with the update and a vendored copy still matches its lockfile.
 - A personal upgrade proceeds despite local edits and preserves settings. Project edits, conflicting sources or an unrequested agent-specific copy block replacement.
 - A failed update can be recovered without losing existing work.
