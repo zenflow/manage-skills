@@ -49,6 +49,8 @@ Ask your agent directly.
 
 > Update my personal copy of Manage Skills.
 
+> Update my personal copy of `DietrichGebert/ponytail` and follow stable releases.
+
 > Which skills does this project use? Are any outdated?
 
 Audits are read-only. Specify which copy to update and any pin or branch to change. Personal upgrades can overwrite local edits. Project updates stop on local edits.
