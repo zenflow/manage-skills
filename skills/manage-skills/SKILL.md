@@ -27,7 +27,12 @@ Use only installed files and records for ordinary checks. If a project dependenc
 
 ## Verify identity and version
 
-Use installation records or trustworthy metadata tied to the selected copy. A matching name alone cannot prove the source.
+Use installation records or trustworthy metadata tied to the selected copy. A name alone cannot prove the source. Skip `git status` and package comparisons for ordinary requirement checks.
+
+For ChatGPT personal skills, look up a required source or version in `${CODEX_HOME:-$HOME/.codex}/skills/remote-skills` when available. Use the latest install or update message for this copy. Never fill gaps from a superseded record.
+
+- Start in the skill's directory with `git log --format=%B -- .` to include updates that changed only supporting files.
+- If no install or update appears, run `git log -1 --follow -M100% --diff-filter=r --format=%B -- SKILL.md`. This skips exact renames and stops at the first other change, including a copy.
 
 For a minimum such as `>=0.1.1`, compare the installed release using Semantic Versioning. Never infer a release from a moving branch, the latest upstream tag, an installation date or a description.
 
@@ -70,6 +75,8 @@ Review the source, licence, changes and security warnings before installation. T
 
 Check every affected copy. Stop if sources conflict, the source is unclear or a copy falls outside the request. Ignore local edits to personal packages. Preserve host settings. For project copies, stop unless all files match the recorded revision. Skip reinstalling when the revision and requested ref already match.
 
+Where supported, record the source, revision, release (if known) and update policy (follow releases, track a branch or pin) in the installation history.
+
 ### Skills CLI
 
 Select only the requested skills and target agents. Use explicit scope.
@@ -87,12 +94,10 @@ Review the resulting diff and respect the project's review and commit workflow.
 
 Use the host's supported personal skill management workflow. Retrieve the complete package and supporting resources from the authoritative source at the requested revision. Never run downloaded code as part of installation.
 
-Update in place, preserving unrelated skills. If the host cannot perform the operation, explain the limitation and give the shortest supported alternative.
+Update in place, preserving unrelated skills. In a Git checkout, put the installation record in the install or update commit message. If the host cannot perform the operation, explain the limitation and give the shortest supported alternative.
 
 ## Verify changes
 
-Where supported, record the source, installed revision and user's choice to follow releases, track a branch or pin a revision in the installation history.
-
-Read back the files and installation records. Compare the complete package with the intended revision, including references and licence notices. Recheck applicable requirements. Verify discovery and invocation separately where possible.
+Verify the saved record and complete package against the intended revision, including references and licence notices. Matching Git tree or blob IDs suffice for content comparisons. Recheck applicable requirements. Verify discovery and invocation separately where possible.
 
 Report the scope, changes, previous and resulting revisions, skipped items and remaining uncertainty. On failure, preserve recoverable state and explain how to restore the previous installation. Never claim propagation to another environment without verifying it there.
